@@ -1,0 +1,231 @@
+export default function WarProdukDashboard() { const products = [ { name: 'Flash Sale Sneakers', stock: 12, speed: 'Fast', status: 'Aktif', price: 'Rp129.000', }, { name: 'Headset Gaming RGB', stock: 4, speed: 'Ultra', status: 'Hampir Habis', price: 'Rp89.000', }, { name: 'Powerbank 20.000mAh', stock: 21, speed: 'Normal', status: 'Ready', price: 'Rp159.000', }, ];
+
+return ( <div className="min-h-screen bg-gradient-to-br from-black via-zinc-950 to-red-950 text-white p-6"> <div className="max-w-7xl mx-auto space-y-6 relative"> <div className="absolute top-0 left-0 w-72 h-72 bg-red-600/20 blur-3xl rounded-full"></div> <div className="absolute bottom-0 right-0 w-72 h-72 bg-pink-600/20 blur-3xl rounded-full"></div> <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4"> <div> <h1 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-red-500 via-pink-400 to-orange-300 bg-clip-text text-transparent">Dashboard War Produk</h1> <p className="text-gray-400 mt-2"> Monitoring stok, flash sale, dan kecepatan checkout dengan tampilan futuristik premium. </p> </div>
+
+<button className="bg-gradient-to-r from-red-600 via-pink-600 to-orange-500 hover:scale-105 transition px-6 py-3 rounded-2xl font-semibold shadow-lg">
+        Start Monitoring
+      </button>
+    </div>
+
+    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="bg-zinc-900 rounded-3xl p-5 border border-zinc-800 shadow-xl">
+        <p className="text-gray-400 text-sm">Produk Dipantau</p>
+        <h2 className="text-3xl font-bold mt-2">24</h2>
+      </div>
+
+      <div className="bg-zinc-900 rounded-3xl p-5 border border-zinc-800 shadow-xl">
+        <p className="text-gray-400 text-sm">Flash Sale Aktif</p>
+        <h2 className="text-3xl font-bold mt-2">8</h2>
+      </div>
+
+      <div className="bg-zinc-900 rounded-3xl p-5 border border-zinc-800 shadow-xl">
+        <p className="text-gray-400 text-sm">Kecepatan Respon</p>
+        <h2 className="text-3xl font-bold mt-2">0.2s</h2>
+      </div>
+
+      <div className="bg-zinc-900 rounded-3xl p-5 border border-zinc-800 shadow-xl">
+        <p className="text-gray-400 text-sm">Status Sistem</p>
+        <h2 className="text-3xl font-bold mt-2 text-emerald-400">Online</h2>
+      </div>
+    </div>
+
+    <div className="bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-3xl p-6 border border-red-900/40 shadow-2xl backdrop-blur-xl">
+      <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between mb-6">
+        <h2 className="text-2xl font-bold">Daftar Produk</h2>
+
+        <input
+          type="text"
+          placeholder="Cari produk..."
+          className="bg-zinc-900/80 backdrop-blur-md border border-zinc-700 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-red-500"
+        />
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full text-left">
+          <thead>
+            <tr className="text-gray-400 border-b border-zinc-800">
+              <th className="pb-4">Produk</th>
+              <th className="pb-4">Harga</th>
+              <th className="pb-4">Stok</th>
+              <th className="pb-4">Speed</th>
+              <th className="pb-4">Status</th>
+              <th className="pb-4">Aksi</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {products.map((item, index) => (
+              <tr
+                key={index}
+                className="border-b border-zinc-800 hover:bg-zinc-900/80 backdrop-blur-md/50 transition"
+              >
+                <td className="py-4 font-medium">{item.name}</td>
+                <td>{item.price}</td>
+                <td>{item.stock}</td>
+                <td>
+                  <span className="bg-red-600/20 text-pink-400 px-3 py-1 rounded-full text-sm">
+                    {item.speed}
+                  </span>
+                </td>
+                <td>{item.status}</td>
+                <td>
+                  <button className="bg-gradient-to-r from-cyan-400 to-blue-500 text-black px-4 py-2 rounded-xl font-semibold hover:scale-105 transition">
+                    Monitor
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div className="bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-3xl p-6 border border-red-900/40 shadow-2xl backdrop-blur-xl mb-6">
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold">Tambah Link Produk</h2>
+        <p className="text-gray-400 text-sm mt-1">
+          Masukkan link produk marketplace untuk dipantau secara realtime.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <input
+          type="text"
+          placeholder="Paste link produk Shopee / TikTok Shop"
+          className="md:col-span-3 bg-zinc-900/80 backdrop-blur-md border border-zinc-700 rounded-2xl px-4 py-4 outline-none focus:ring-2 focus:ring-red-500"
+        />
+
+        <button className="bg-gradient-to-r from-red-600 via-pink-600 to-orange-500 hover:scale-105 transition rounded-2xl font-semibold shadow-lg">
+          Tambah Produk
+        </button>
+      </div>
+
+      <div className="bg-zinc-900/80 backdrop-blur-md rounded-2xl p-5 mb-6">
+        <div className="flex items-center justify-between flex-wrap gap-4">
+          <div>
+            <p className="text-sm text-gray-400">Produk Terhubung</p>
+            <h3 className="text-xl font-bold mt-1">
+              https://shopee.co.id/sample-product
+            </h3>
+          </div>
+
+          <span className="bg-green-600/20 text-emerald-400 px-4 py-2 rounded-full text-sm">
+            Monitoring Aktif
+          </span>
+        </div>
+      </div>
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <div>
+          <h2 className="text-2xl font-bold">Auto Checkout Helper</h2>
+          <p className="text-gray-400 text-sm mt-1">
+            Simulasi assist checkout cepat untuk monitoring produk flash sale.
+          </p>
+        </div>
+
+        <button className="bg-green-600 hover:bg-green-500 transition px-6 py-3 rounded-2xl font-semibold shadow-lg">
+          Aktifkan Helper
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="bg-zinc-900/80 backdrop-blur-md rounded-2xl p-5">
+          <p className="text-gray-400 text-sm">Status Checkout</p>
+          <h3 className="text-2xl font-bold text-emerald-400 mt-2">
+            Standby
+          </h3>
+        </div>
+
+        <div className="bg-zinc-900/80 backdrop-blur-md rounded-2xl p-5">
+          <p className="text-gray-400 text-sm">Produk Target</p>
+          <h3 className="text-xl font-bold mt-2">
+            Flash Sale Sneakers
+          </h3>
+        </div>
+
+        <div className="bg-zinc-900/80 backdrop-blur-md rounded-2xl p-5">
+          <p className="text-gray-400 text-sm">Estimasi Respon</p>
+          <h3 className="text-2xl font-bold mt-2 text-pink-400">
+            0.1s
+          </h3>
+        </div>
+      </div>
+
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label className="text-sm text-gray-400">
+            Pilih Marketplace
+          </label>
+          <select className="w-full mt-2 bg-zinc-900/80 backdrop-blur-md border border-zinc-700 rounded-2xl px-4 py-3 outline-none">
+            <option>Shopee</option>
+            <option>TikTok Shop</option>
+            <option>Tokopedia</option>
+          </select>
+        </div>
+
+        <div>
+          <label className="text-sm text-gray-400">
+            Metode Pembayaran
+          </label>
+          <select className="w-full mt-2 bg-zinc-900/80 backdrop-blur-md border border-zinc-700 rounded-2xl px-4 py-3 outline-none">
+            <option>ShopeePay</option>
+            <option>COD</option>
+            <option>Virtual Account</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="mt-6 bg-zinc-900/80 backdrop-blur-md rounded-2xl p-5 space-y-3 text-sm text-gray-300">
+        <div>• Sistem memantau perubahan stok secara realtime.</div>
+        <div>• Membantu mempercepat proses menuju checkout.</div>
+        <div>• Tidak menyimpan password atau data sensitif pengguna.</div>
+      </div>
+    </div>
+
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-3xl p-6 border border-red-900/40 shadow-2xl backdrop-blur-xl">
+        <h2 className="text-2xl font-bold mb-4">Log Aktivitas</h2>
+
+        <div className="space-y-3 text-sm text-gray-300">
+          <div className="bg-zinc-900/80 backdrop-blur-md p-3 rounded-xl">
+            Produk Flash Sale berhasil terdeteksi.
+          </div>
+          <div className="bg-zinc-900/80 backdrop-blur-md p-3 rounded-xl">
+            Monitoring stok diperbarui 2 detik lalu.
+          </div>
+          <div className="bg-zinc-900/80 backdrop-blur-md p-3 rounded-xl">
+            Sistem sinkronisasi berjalan normal.
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-3xl p-6 border border-red-900/40 shadow-2xl backdrop-blur-xl">
+        <h2 className="text-2xl font-bold mb-4">Pengaturan Cepat</h2>
+
+        <div className="space-y-4">
+          <div>
+            <label className="text-sm text-gray-400">Refresh Interval</label>
+            <select className="w-full mt-2 bg-zinc-900/80 backdrop-blur-md border border-zinc-700 rounded-2xl px-4 py-3 outline-none">
+              <option>1 Detik</option>
+              <option>3 Detik</option>
+              <option>5 Detik</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="text-sm text-gray-400">Mode Monitoring</label>
+            <select className="w-full mt-2 bg-zinc-900/80 backdrop-blur-md border border-zinc-700 rounded-2xl px-4 py-3 outline-none">
+              <option>Realtime</option>
+              <option>Hemat Resource</option>
+            </select>
+          </div>
+
+          <button className="w-full bg-gradient-to-r from-red-600 via-pink-600 to-orange-500 hover:scale-105 transition py-3 rounded-2xl font-semibold shadow-lg">
+            Simpan Pengaturan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+); }
